@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the paper using the reference below."
+title: "Analytic Spread of Graph Pairs Containing Cycles"
+version: "1.0.0"
+url: https://github.com/crabsatellite/analytic-spread-cyclic-graph-pairs
+authors:
+  - family-names: Li
+    given-names: Alex Chengyu
+preferred-citation:
+  type: article
+  title: "Analytic Spread of Graph Pairs Containing Cycles"
+  authors:
+    - family-names: Li
+      given-names: Alex Chengyu
+  url: https://github.com/crabsatellite/analytic-spread-cyclic-graph-pairs/releases/tag/v1.0.0

@@ -1,0 +1,999 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\nul}{\operatorname{null}}
+\newcommand{\e}{\varepsilon}
+\title{Analytic Spread of Graph Pairs Containing Cycles}
+\author{Alex Chengyu Li}
+\address{Independent Researcher, Tokyo, Japan}
+\date{November 2026}
+\subjclass[2020]{Primary 13F65; Secondary 05C38, 05B35}
+\keywords{analytic spread, binomial edge ideal of a pair of graphs, cycle,
+leaf, Jacobian rank, graph subdivision}
+\begin{document}
+\begin{abstract}
+An edge in one graph chooses two rows of a matrix, and an edge in the
+other chooses two columns. The four entries give a two-by-two
+determinant. We ask for the largest number of selected determinants
+that can be chosen
+without a polynomial relation among them. This number is the analytic
+spread of $J_{G,H}$. When the graphs $G,H$ are connected, each contains a
+cycle, and the field has characteristic other than two, the spread is
+$nm-b(G)-b(H)-q(G)-q(H)$. Here $n,m$ are the vertex counts, $b$ is one
+when two colours suffice to colour the vertices with different colours
+across each edge and zero otherwise, and $q$ counts vertices of degree one.
+The generic Jacobian rank has the same value.
+Poindexter's preprint \cite{Poindexter2026} gives the cycle-pair
+formula and kernel in characteristic zero. Our subdivision proof
+also covers odd positive characteristic.
+The proof uses a subdivision theorem valid over any field. If $H$
+is connected and contains a cycle, replacing an edge of $G$ by a
+path of three edges increases the generic Jacobian rank by at least
+$2m$. This reduces the cycle calculation to triangles and squares.
+Adding paths and analyzing attached trees extend the result to the
+general case. We also characterize full spread and prove Landsittel
+and Nevo's basis conjecture. In characteristic two, spread and
+Jacobian rank differ for two triangles.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $G$ and $H$ be finite simple graphs on $n$ and $m$ vertices, and
+let $X=(x_{ij})$ be an $n\times m$ matrix of independent variables
+over a field $F$. An edge $\{i,k\}$ of $G$ selects rows $i,k$, and
+an edge $\{j,l\}$ of $H$ selects columns $j,l$. The output
+\[
+\begin{vmatrix}x_{ij}&x_{il}\\x_{kj}&x_{kl}\end{vmatrix}
+=x_{ij}x_{kl}-x_{il}x_{kj}
+\]
+is the determinant of that two-by-two block, called a minor of $X$.
+A collection of outputs is algebraically independent over $F$ if no
+nonzero polynomial over $F$ vanishes on substituting those outputs.
+For instance, $x,y,xy$ are dependent because their values satisfy
+$Z_3-Z_1Z_2=0$. We ask for the largest number of algebraically
+independent outputs among the selected minors, as a function of the
+two graphs.
+
+Take $G$ to be a triangle with a leaf attached, with edges $12,23,31,14$,
+and $H$ to be a square with edges $12,23,34,41$. Here $12$ denotes $\{1,2\}$, and similarly for the other edges. The
+input matrix has $16$ entries and the graphs select $16$ minors.
+Vertex $4$ is a leaf of $G$, meaning that it lies on just one edge.
+Adding $s$ times row $1$ to row $4$ sends the minor for row edge $14$
+and column edge $12$ to
+\[
+x_{11}(x_{42}+s x_{12})-x_{12}(x_{41}+s x_{11})
+=x_{11}x_{42}-x_{12}x_{41}.
+\]
+The same cancellation applies to every selected minor using row $4$,
+and the other minors do not involve that row. Now multiply columns
+$1,3$ by a nonzero parameter $t$ and columns $2,4$ by $t^{-1}$. Each
+edge of the square connects the two column groups, so both products
+in each selected determinant acquire the factor $tt^{-1}=1$.
+These two independent ways to change the input preserve all its
+selected outputs. Our theorem gives a largest independent subcollection of size $14$
+for this example over the real numbers. The same count holds over any
+field in which $1+1$ is nonzero, a condition called characteristic
+other than two.
+
+To test a change to the matrix entries, multiply it by a formal
+parameter $\varepsilon$ and add it to the original entries. Expand
+each selected determinant in powers of $\varepsilon$. Its first-order
+change is the coefficient of $\varepsilon$. The Jacobian is the matrix
+that takes the entry changes to this list of coefficients. A change is
+invisible to first order when all these coefficients are zero. The
+Jacobian rank equals the number of matrix entries minus the largest
+number of linearly independent invisible changes. Our proof counts
+these changes, starting with cycles and then treating graphs built by
+joining cyclic pieces and attaching trees.
+
+The selected minors generate the ideal $J_{G,H}$, introduced by Ene,
+Herzog, Hibi and Qureshi~\cite{EHHQ2014} and studied further by Saeedi
+Madani and Kiani~\cite{SMK2013}. It is called the binomial edge ideal of
+the pair $(G,H)$, and for $H=K_2$ it is the binomial edge ideal of $G$.
+Its analytic spread $\ell(J_{G,H})$ is the count just described, by
+\eqref{eq:spread} below. When all row and column pairs are allowed and
+$n,m\geq3$, the spread is $nm$ \cite[Lemma~5.1]{LN2026}.
+The proof in \cite{LN2026} uses the fact that a real matrix of rank at
+least three is determined up to sign by its two-by-two minors
+\cite[Theorem~1]{DOG2026}. The same value is the dimension of the
+algebra generated by the two-by-two minors in characteristic zero or
+larger than $\min(2,n-2,m-2)$, the non-exceptional characteristics of
+\cite[Introduction]{BC2001}.
+
+Landsittel and Nevo \cite{LN2026} express this problem in terms of a
+Jacobian matrix and study how graph structure controls its rank. They ask
+for a combinatorial description of $\ell(J_{G,H})$
+\cite[Problem~1.3]{LN2026} and of the pairs whose selected minors are
+algebraically independent \cite[Problem~1.7]{LN2026}. For $H=K_2$ the
+Jacobian is Kalai's $2$-hyperconnectivity matrix \cite{Kalai1985}, so
+that in characteristic zero or large characteristic $\ell(J_G)$ is the
+rank of $G$ in that matroid \cite[Theorem~1.1]{LN2026}. Independence in
+the corresponding algebraic matroid over $\mathbb C$ was characterized by
+Bernstein \cite[Theorems~4.2 and~4.4]{Bernstein2017} (see
+\cite[Theorem~2.11]{LN2026}), and $n-1\leq\ell(J_G)\leq2n-3$ for
+connected $G$ over an infinite field \cite[Theorem~1.1]{CampsMoreno2025}.
+For genuine pairs less is known: Shen and Zhu computed
+$\ell(J_{K_m,P_n})=mn-3$ for $m\geq3$ \cite[Corollary~3.6(d)]{ShenZhu2024},
+and Landsittel and Nevo give
+general bounds, the value $(n-1)m$ for a path paired with a unicyclic
+graph, and several obstructions to independence
+\cite[Theorems~1.6 and~1.8]{LN2026}.
+
+We determine the analytic spread when both graphs are connected and
+contain a cycle. For an arbitrary graph $G$, let $b(G)$ be the number of
+its connected components that are bipartite, and let $q(G)$ be its number
+of leaves, that is, vertices of degree one. A graph is bipartite if its
+vertices can be divided into two parts so that every edge runs between
+the parts, as for the two column groups above. For connected $G$,
+$b(G)=1$ if $G$ is bipartite and $b(G)=0$ otherwise.
+
+\begin{theorem}\label{thm:main}
+Let $F$ have characteristic different from two. Let $G,H$ be connected
+graphs of orders $n,m\geq3$, each containing a cycle. Then
+\begin{equation}\label{eq:main}
+\ell(J_{G,H})=nm-b(G)-b(H)-q(G)-q(H).
+\end{equation}
+The generic Jacobian of the selected minors has the same rank.
+\end{theorem}
+
+Each bipartite factor accounts for one lost parameter, through a
+diagonal scaling of its two parts, and each leaf accounts for one,
+through a shear that adds a multiple of the neighbouring row or column to
+the leaf's row or column. The first-order changes from these scalings
+and shears span the kernel of the generic Jacobian.
+Theorem~\ref{thm:main} answers \cite[Problem~1.3]{LN2026} for connected
+pairs containing cycles, over fields of characteristic other than two.
+It also shows, for this class, that analytic
+spread equals the generic Jacobian rank in every characteristic other
+than two. Landsittel and Nevo prove this equality for all pairs in
+characteristic zero and in characteristic larger than
+$2^{|V(G)||V(H)|}$ \cite[Proposition~1.4]{LN2026}, and ask whether the
+condition on the characteristic can be removed
+\cite[Question~1.11]{LN2026}. For connected pairs containing cycles,
+Theorem~\ref{thm:main} shows that the condition in their
+Proposition~1.4 can be weakened to characteristic other than two. It
+cannot be dropped: in characteristic two Euler's identity gives
+$r(C_3,C_3)\le8$, whereas $\ell(J_{C_3,C_3})=9$, because the two-by-two
+minors of a $3\times3$ matrix $X$ are, up to sign, the entries of
+$\operatorname{adj}X$. The identities
+$\det(\operatorname{adj}X)=\det(X)^2$ and
+$\operatorname{adj}(\operatorname{adj}X)=\det(X)\,X$ show that the
+entries of $X$ are algebraic over the field generated by the minors.
+This gives a partial answer to the part of \cite[Question~1.11]{LN2026}
+concerning Proposition~1.4.
+
+The main step is a subdivision theorem, valid over every field
+(Theorem~\ref{thm:subdivision}): if $H$ is connected, has $m$ vertices
+and contains a cycle, and $G'$ is obtained from $G$ by replacing an edge
+by a path of three edges with two new internal vertices, then
+\[
+r(G',H)\geq r(G,H)+2m,
+\]
+where $r$ denotes the rank of the generic Jacobian. The two new vertices
+supply $2m$ new matrix entries. The inequality says that the rank
+increases by at least this amount, so the dimension of the space of
+undetected first-order changes cannot grow. To prove it, we initially
+repeat the endpoint rows in the two new positions. This recovers the
+old edge equation and leaves two extra directions in the kernel.
+Two linear relations on a cycle of $H$ detect these directions after
+the rows are perturbed, making up the rank deficit. Arguments that
+first place new elements in a special position and then perturb them are
+standard in rigidity theory, for instance for the inductive constructions
+going back to Henneberg \cite{Henneberg1911} (see Tay and Whiteley
+\cite{TW1985}) and for Whiteley's vertex splitting \cite{Whiteley1990};
+gluing arguments of the kind used in Section~\ref{sec:hamiltonian} go
+back to Kalai's work on hyperconnectivity \cite{Kalai1985}\ (see
+\cite[Remark~3.1]{LN2026}). For the
+related operation of adding handles, \cite[Proposition~4.7 and
+Corollary~4.9]{LN2026} give upper bounds.
+
+Inserting two vertices preserves the parity of a cycle. We compute the
+rank and kernel for a triangle and a square paired with any cycle, then
+use subdivision to cover all cycle lengths. Path addition and gluing
+extend the calculation to graphs of minimum degree at least two,
+including graphs with cut vertices and bridges. Restoring the attached
+trees completes the proof. A cycle relation on the opposite graph
+forces any change that vanishes on the core to vanish at the interior
+vertices of the trees as well, leaving just the shears at the leaves.
+The rank now gives a lower bound on the spread. The families of matrices
+with the same outputs, obtained by scaling and shearing, give the
+matching upper bound.
+
+Theorem~\ref{thm:main} has the following consequences.
+Corollary~\ref{cor:components} gives the analytic spread when every
+component of both graphs contains a cycle. Corollary~\ref{cor:maximal}
+shows, for arbitrary graphs on at least three vertices, that
+$\ell(J_{G,H})=nm$ exactly when both graphs have minimum degree at least
+two and no bipartite component. Corollary~\ref{cor:basis} proves the basis
+characterization conjectured by Landsittel and Nevo
+\cite[Conjecture~1.10]{LN2026}: the rows of the Jacobian indexed by
+$E(G)\times E(H)$ form a basis of the row space of the full minor
+Jacobian if and only if both graphs are disjoint unions of odd cycles.
+Given the cycle-pair formula and the rank $nm$ of the full minor
+Jacobian (Proposition~\ref{prop:leafless}), this characterization follows
+from elementary obstructions: an isolated vertex, the shear at a leaf,
+the parity scaling of an even cycle, and a count of edges. We are unaware of an earlier explicit proof of
+this characterization. This route avoids the one
+proposed in \cite{LN2026}, after their Conjecture~6.8, which combines
+their Conjecture~6.7 on trees with the cycle-pair conjecture and the
+computation $\ell(J_{K_m,P_n})=mn-3$ of Shen and Zhu
+\cite[Corollary~3.6(d)]{ShenZhu2024}. Finally,
+Corollary~\ref{cor:independence} answers \cite[Problem~1.7]{LN2026} for
+connected pairs containing cycles, again in characteristic other than
+two: all selected minors are algebraically
+independent exactly when both graphs are odd cycles. In characteristic
+zero this also follows from \cite[Theorem~1.8(2),(3)]{LN2026}, a count of
+edges and \cite[Theorem~2.2]{Poindexter2026}.
+
+For two cycles, Theorem~\ref{thm:main} gives $nm$, $nm-1$ or $nm-2$
+according as zero, one or two of the cycles are even. Landsittel and
+Nevo conjectured this formula in characteristic zero
+\cite[Conjecture~6.8]{LN2026}. They gave computational evidence and an
+alternating kernel vector when one cycle is even
+\cite[Theorem~1.8(2) and Section~9]{LN2026}. Applying their construction
+to both factors when both cycles are even gives two independent
+vectors, so the bound $nm-2$ already follows in the characteristics
+covered by their Proposition~1.4. Our orbit argument
+\eqref{eq:upper} gives the parity upper bounds in every characteristic.
+Poindexter's August 2026 preprint \cite{Poindexter2026} gives the
+characteristic-zero formula and identifies the full kernel. Its
+method uses an exponential one-parameter specialization, a transfer
+pencil and a greatest-common-divisor computation in the even cases, and
+a signless incidence determinant in the odd case. Its odd--odd step
+also uses a perturbation of a degenerate matrix and a $2\times2$
+pairing of left null vectors, as in Lemma~\ref{lem:perturbation}.
+Proposition~\ref{prop:cycles} gives an independent proof by subdivision
+from the triangle and square in every characteristic other than two.
+The subdivision theorem itself holds over every field, and the
+general formula covers connected cyclic factors with attached trees.
+The general spread for pairs with a tree factor and the
+characteristic-two spread problem remain open here.
+
+\begin{example}\label{ex:chords}
+The pair $(C_4,C_4)$ has analytic spread $14$: its $16$ variables admit
+two independent alternating scalings. Adding a diagonal to the first
+square destroys its bipartition and raises the spread to $15$.
+Adding a diagonal to the second square raises it to $16$.
+The added minors therefore remove precisely one freedom at each step.
+As a different operation, attach a path of $s\geq1$ edges to a vertex
+of $C_3$, and pair the resulting graph with another $C_3$. Its spread
+is $3(3+s)-1$: the path contributes $s$ vertices but only its final
+leaf contributes a free shear.
+\end{example}
+
+Section~\ref{sec:setup} identifies the scalings and the Jacobian.
+Section~\ref{sec:subdivision} proves the subdivision theorem.
+The triangle and square calculations in Section~\ref{sec:cycles}
+then give the rank and kernel for all cycle pairs.
+Section~\ref{sec:hamiltonian} treats graphs of minimum degree at least two.
+Section~\ref{sec:trees} proves Theorem~\ref{thm:main} by restoring attached
+trees, and gives the independence, componentwise, maximal-spread and
+basis consequences.
+
+\section{Selected minors and their differentials}\label{sec:setup}
+
+Put $R=F[x_{ij}:1\leq i\leq n,1\leq j\leq m]$ and
+$K=F(x_{ij}:1\leq i\leq n,1\leq j\leq m)$.
+For edges $\{i,k\}\in E(G)$ and $\{j,l\}\in E(H)$, choose orientations
+and put
+\begin{equation}\label{eq:minor}
+f_{ik;jl}=x_{ij}x_{kl}-x_{il}x_{kj},\quad\text{and}\quad
+J_{G,H}=(f_{ik;jl}).
+\end{equation}
+Changing an orientation changes a generator by a sign and has no effect
+on any rank or ideal considered below.
+
+For a two-by-two block with entries $a,b,c,d$ in row order, replace
+them by $a+t\alpha,b+t\beta,c+t\gamma,d+t\delta$. Its determinant is
+\[
+ad-bc+t(d\alpha-c\beta-b\gamma+a\delta)
++t^2(\alpha\delta-\beta\gamma).
+\]
+The coefficient of $t$ measures the change to first order and is
+linear in the proposed changes of the entries. The Jacobian $M(G,H)$
+has one row of these coefficients per selected minor and one column
+per matrix entry. Its kernel consists of the directions for which all
+first-order changes vanish. We write $r(G,H)$ for its rank over $K$,
+the field in which the original entries are independent variables.
+
+For completeness, analytic spread is the dimension of the special fiber
+ring $\bigoplus_{q\geq0}J_{G,H}^q/\mathfrak m J_{G,H}^q$, where
+$\mathfrak m=(x_{ij})$. Since all generators have degree two, this ring
+is the algebra $F[f_{ik;jl}]$, with degrees rescaled. Indeed, the
+degree-$2q$ part of $J_{G,H}^q$ is spanned by products of $q$ generators,
+and every higher-degree part lies in $\mathfrak m J_{G,H}^q$; compare
+\cite[proof of Proposition~4.8]{HK2003} and \cite[Lemma~2.15]{LN2026}.
+Hence
+\begin{equation}\label{eq:spread}
+\ell(J_{G,H})=\trdeg_F F(f_{ik;jl})\geq r(G,H).
+\end{equation}
+The inequality is the usual Jacobian lower bound, valid in arbitrary
+characteristic \cite[Lemma~9]{BMS2013}; see also
+\cite[Lemma~2.8]{LN2026}.
+The proof uses this lower bound, which also applies in small positive characteristic.
+
+Fix an orientation of $H$. For vectors $a,v\in K^m$, define
+\begin{equation}\label{eq:L}
+(L_a v)_{jl}=a_jv_l-a_lv_j\quad(jl\in E(H)).
+\end{equation}
+Writing the rows of the generic matrix as vectors, the minors on an
+oriented edge with endpoint rows $a,b$ form the vector $L_a b$.
+Their differential at variations $u,v$ is
+\begin{equation}\label{eq:differential}
+L_a v-L_b u.
+\end{equation}
+Thus all subsequent operations concern exactly the minors in
+\eqref{eq:minor}.
+
+If $H$ is connected and every coordinate of $a$ is nonzero, then
+$\ker L_a=Ka$. In fact $L_av=0$ says that $v_j/a_j=v_l/a_l$ along
+each edge, so connectedness makes this ratio constant.
+
+The upper bound comes from diagonal scalings. If $G$ is bipartite,
+choose signs $s_i\in\{1,-1\}$ on its two parts. Replacing $x_{ij}$ by
+$t^{s_i}x_{ij}$ preserves every selected minor. A bipartition of $H$
+similarly gives column scalings $x_{ij}\mapsto u^{t_j}x_{ij}$.
+For connected graphs of order at least two, the available row and column
+scalings form a torus action of dimension $b(G)+b(H)$ with finite
+stabilizer on matrices having no zero entry. In the two-parameter case,
+the four combinations of signs give $t u=1$ and $t/u=1$ in the
+stabilizer, so only finitely many parameters fix such a matrix.
+Each orbit lies in a fiber of the minor map. The dimension formula for
+that map, after extending to an algebraic closure if necessary, gives
+\begin{equation}\label{eq:upper}
+\ell(J_{G,H})\leq nm-b(G)-b(H).
+\end{equation}
+Field extension does not change the dimension of the finitely generated
+algebra of minors. The scalings are the same parity obstruction used for
+cycle pairs in \cite[Section~9]{LN2026}.
+
+\section{Inserting two vertices}\label{sec:subdivision}
+
+An input direction in the right kernel of a matrix gives zero output.
+A left null vector gives a linear combination of outputs that vanishes
+on every input. The next lemma tests whether a perturbation makes two
+previously undetected directions visible to two such combinations.
+The matrices may be rectangular.
+
+\begin{lemma}\label{lem:perturbation}
+Let $M(t)=M_0+tM_1$ be a matrix over a field $K$, and put $r=\rank M_0$.
+Suppose $p_1,p_2$ are left null vectors of $M_0$ and $q_1,q_2$ are
+right null vectors. If $(p_iM_1q_j)_{i,j=1}^2$ is invertible, then
+$\rank_{K(t)}M(t)\geq r+2$.
+\end{lemma}
+\begin{proof}
+The invertibility of $(p_iM_1q_j)$ forces $p_1,p_2$ and $q_1,q_2$ to be
+linearly independent. Let $P$ and $Q$ be invertible matrices over $K$
+whose last rows, respectively last columns, form bases of the left and
+right nullspaces of $M_0$ beginning with $p_1,p_2$, respectively
+$q_1,q_2$. Then
+\[
+PM_0Q=\begin{pmatrix}A&0\\0&0\end{pmatrix},\qquad
+PM(t)Q=\begin{pmatrix}A+tB_{11}&tB_{12}\\tB_{21}&tN\end{pmatrix},
+\]
+where $A$ is an invertible $r\times r$ matrix and
+$\left(\begin{smallmatrix}B_{11}&B_{12}\\B_{21}&N\end{smallmatrix}\right)
+=PM_1Q$. Thus $N$ is the block of $M_1$ in these bases: its entries are
+the numbers $pM_1q$, with $p$ and $q$ running through the chosen bases of
+the left and right nullspaces of $M_0$, and its upper-left
+$2\times2$ block is $(p_iM_1q_j)$. Over $K[[t]]$ the block $A+tB_{11}$
+is invertible, and its Schur complement is
+$tN-t^2B_{21}(A+tB_{11})^{-1}B_{12}=tN+O(t^2)$. The two-by-two minor of
+this Schur complement in its first two rows and columns is
+$t^2\det(p_iM_1q_j)+O(t^3)\ne0$. Hence $M(t)$ has rank at least $r+2$
+over $K((t))$. Finally, $M(t)$ has entries in $K[t]$, and each of its
+minors is a polynomial in $t$, which is nonzero in $K((t))$ exactly when
+it is nonzero in $K(t)$. So the rank over $K((t))$ equals the rank over
+$K(t)$.
+\end{proof}
+
+\begin{theorem}\label{thm:subdivision}
+Let $H$ be a connected graph on $m$ vertices containing a cycle, and
+let $G'$ be obtained from a graph $G$ by replacing one edge by a path
+of three edges with two new internal vertices. Over any field,
+\begin{equation}\label{eq:subdivision}
+r(G',H)\geq r(G,H)+2m.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Work over the field $K$ of rational functions in the entries of the old
+generic matrix. Denote the rows at the chosen endpoints by $a,b$ and
+the new rows by $u,v$, in the order $a,u,v,b$. First specialize $u=b$
+and $v=a$; call the resulting Jacobian $M_0$.
+
+For variations $\dot a,\dot u,\dot v,\dot b$, the three new edge
+equations are
+\begin{equation}\label{eq:three}
+L_a\dot u-L_b\dot a=0,\qquad
+L_b\dot v-L_a\dot u=0,\qquad
+L_a\dot b-L_b\dot v=0.
+\end{equation}
+Their sum is the old edge equation. Every old kernel vector lifts
+by taking $\dot u=\dot b$ and $\dot v=\dot a$. Conversely,
+\eqref{eq:three} and the old equation imply
+$\dot u-\dot b\in Ka$ and $\dot v-\dot a\in Kb$.
+The new kernel therefore has exactly two more dimensions than the old
+kernel. Since two rows of variables were added,
+\begin{equation}\label{eq:degenerate-rank}
+\rank M_0=r(G,H)+2m-2.
+\end{equation}
+Let $q_1$ have $\dot u=a$ and every other variation zero, and let
+$q_2$ have $\dot v=b$ and every other variation zero. These are the
+two extra kernel vectors.
+
+Choose a simple cycle in $H$ and orient it cyclically. Define $w_a$
+on its edges by $(w_a)_{jl}=1/(a_ja_l)$, and set it to zero on all
+other edges. Reverse the coordinate sign if the chosen global
+orientation differs. Along a cyclically oriented edge, the weighted term
+is $(L_a z)_{jl}/(a_ja_l)=z_l/a_l-z_j/a_j$. The terms telescope around
+the cycle, giving $w_aL_a=0$. Define $w_b$ in the same way.
+The row vectors
+\begin{equation}\label{eq:left-vectors}
+p_1=(w_b,w_b,0),\qquad p_2=(0,w_a,w_a),
+\end{equation}
+supported on the three new edge blocks, are left null vectors of
+$M_0$. This follows immediately by adding the indicated equations
+in \eqref{eq:three}.
+
+On the selected cycle, $w_a$ and $w_b$ are not proportional for generic
+$a,b$. To see this, proportionality would require all products
+$(b_j/a_j)(b_l/a_l)$ on consecutive edges to agree. Two consecutive
+edges have distinct outer endpoints, and equality would equate the
+independent ratios at those endpoints. The left nullspace of the
+cycle restriction of $L_a$ is one-dimensional. Consequently
+$w_bL_a\ne0$ and $w_aL_b\ne0$. Choose vectors $c,d\in K^m$ with
+$w_aL_bc\ne0$ and $w_bL_ad\ne0$.
+
+Now let $t$ be a new indeterminate, and let $\varphi$ be the
+$F$-algebra homomorphism from the polynomial ring in the entries of the
+new generic matrix to $K[t]$ that fixes the old entries and sends the
+new rows to $u=b+tc$ and $v=a+td$. Applying $\varphi$ to the entries of
+$M(G',H)$ gives $M_0+tM_1$. Only the middle edge contributes to the
+pairing of $M_1$ with the extra kernel vectors. Using $L_da=-L_ad$ and
+$L_cb=-L_bc$ gives
+\begin{equation}\label{eq:pairing}
+(p_iM_1q_j)_{i,j=1}^2=
+\begin{pmatrix}w_bL_ad&0\\0&-w_aL_bc\end{pmatrix}.
+\end{equation}
+Both diagonal entries are nonzero, so Lemma~\ref{lem:perturbation} and
+\eqref{eq:degenerate-rank} give
+$\rank_{K(t)}(M_0+tM_1)\geq r(G,H)+2m$. Since $\varphi$ is a ring
+homomorphism, it maps each minor of $M(G',H)$ to the corresponding minor
+of $M_0+tM_1$, and a minor with nonzero image is itself nonzero. Hence
+the generic rank $r(G',H)$ is at least the rank of this specialization,
+which proves \eqref{eq:subdivision}.
+\end{proof}
+
+The use of two new vertices is essential to this argument. It preserves
+the parity of a cycle, while the repeated-row degeneration recovers the
+old edge equation by a sum of three equations. Iterating
+Theorem~\ref{thm:subdivision} shows that replacing edges by paths of
+odd length cannot increase the difference $|V(G)||V(H)|-r(G,H)$.
+
+\section{The cycle calculation}\label{sec:cycles}
+
+Throughout this section $\operatorname{char}F\ne2$ and $m\geq3$.
+We calculate the kernels for the two initial row cycles. Genericity
+means working with algebraically independent matrix entries, so finitely
+many nonzero polynomial conditions hold simultaneously.
+
+\begin{lemma}\label{lem:triangle}
+The nullity of $M(C_3,C_m)$ is zero for odd $m$ and one for even $m$.
+\end{lemma}
+\begin{proof}
+Write the columns as $z_j\in K^3$, with indices modulo $m$.
+The three minors on consecutive columns are the coordinates of
+$z_j\wedge z_{j+1}$. Identify their coordinates with the cross
+product $P_j=z_j\times z_{j+1}$ using a fixed choice of signs.
+If their differentials vanish, differentiating
+$z_j\cdot P_{j-1}=z_j\cdot P_j=0$ gives
+$\dot z_j\cdot P_{j-1}=\dot z_j\cdot P_j=0$.
+Three consecutive generic columns are independent, so these two
+orthogonality conditions imply $\dot z_j=\lambda_jz_j$.
+The differential of $z_j\wedge z_{j+1}$ is then zero exactly when
+$\lambda_j+\lambda_{j+1}=0$. On an odd cycle this forces
+$2\lambda_j=0$, hence every $\lambda_j=0$; on an even cycle it leaves
+one free scalar. All these variations indeed lie in the kernel.
+\end{proof}
+
+\begin{lemma}\label{lem:square}
+The nullity of $M(C_4,C_m)$ is one for odd $m$ and two for even $m$.
+\end{lemma}
+\begin{proof}
+Use $C_4=K_{2,2}$ to write each column as a pair $a_j,b_j\in K^2$.
+Up to fixed signs and order, the four minors on consecutive columns
+are the entries of
+\begin{equation}\label{eq:T}
+T_j=a_jb_{j+1}^{T}-a_{j+1}b_j^{T}.
+\end{equation}
+Each $T_j$ is generically invertible. Both
+$b_j^TT_{j-1}^{-1}a_j=0$ and $b_j^TT_j^{-1}a_j=0$ hold, since
+the two terms of each matrix in \eqref{eq:T} have independent left
+and right factors. Thus the nonzero vector $a_j$ satisfies
+\begin{equation}\label{eq:quadratic}
+Q_j(a):=\det(T_{j-1}^{-1}a,T_j^{-1}a)=0.
+\end{equation}
+
+We check explicitly that its projective root $[a_j]$ is generically
+simple. At the three relevant columns choose
+\begin{equation}\label{eq:witness}
+\begin{gathered}
+a_j=b_j=(1,0)^T,\quad a_{j-1}=b_{j-1}=(0,1)^T,\\
+a_{j+1}=(1,1)^T,\quad b_{j+1}=(h,k)^T.
+\end{gathered}
+\end{equation}
+Then
+\begin{equation}\label{eq:witness-matrices}
+T_{j-1}=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\quad\text{and}\quad
+T_j=\begin{pmatrix}h-1&k\\-1&0\end{pmatrix},
+\end{equation}
+and
+\begin{equation}\label{eq:witness-Q}
+Q_j(s,t)=t\bigl((k^{-1}-1)s+(h-1)k^{-1}t\bigr).
+\end{equation}
+Take $k=2$, which is admissible since $\operatorname{char}F\ne2$; any
+$k\notin\{0,1\}$, if necessary in an extension field, would serve, so
+this lemma does not itself need $\operatorname{char}F\ne2$. Then
+$\det T_{j-1}=1$ and $\det T_j=k=2\ne0$, so both matrices are invertible
+at the witness, and the gradient of $Q_j$ at $(s,t)=(1,0)$ is
+$\bigl(0,(1-k)/k\bigr)=(0,-1/2)\ne0$. A root of a binary quadratic form
+at which its gradient does not vanish is a simple root, so $[1:0]$ is a
+simple root of $Q_j$ at the witness. The three column indices
+are distinct even when $m=3$. For each $j$ this is a nonvanishing
+rational condition in the generic entries, and their finite product
+is nonzero. Thus the conditions hold simultaneously in the generic
+matrix; no simultaneous special choice of all triples is needed.
+
+Consider a variation with $\dot T_j=0$ for every $j$.
+Differentiating \eqref{eq:quadratic}, simplicity forces
+$\dot a_j=\alpha_ja_j$. Differentiating one of the orthogonality
+identities then forces $\dot b_j=\beta_jb_j$: the kernel of the
+nonzero linear functional with coefficient $T_j^{-1}a_j$ is the
+line $Kb_j$. In \eqref{eq:T} the two rank-one matrices are linearly
+independent. Its differential therefore vanishes exactly when
+\begin{equation}\label{eq:scalar-system}
+\alpha_j+\beta_{j+1}=0,\qquad
+\alpha_{j+1}+\beta_j=0.
+\end{equation}
+These equations are equivalent to $\alpha_{j+2}=\alpha_j$ and
+$\beta_j=-\alpha_{j+1}$. They leave one scalar for odd $m$ and two
+for even $m$, and each such choice supplies a kernel vector.
+\end{proof}
+
+For a positive integer $n$, put $\e_n=1$ if $n$ is even and $\e_n=0$
+if it is odd.
+
+\begin{proposition}[{cf.\ \cite[Theorem~2.2 and Corollary~2.3]{Poindexter2026} in characteristic zero}]\label{prop:cycles}
+For all $n,m\geq3$,
+\begin{equation}\label{eq:cycles}
+r(C_n,C_m)=\ell(J_{C_n,C_m})=nm-\e_n-\e_m.
+\end{equation}
+The Jacobian kernel is spanned by the vectors
+$\dot x_{ij}=(-1)^ix_{ij}$ when $n$ is even, and
+$\dot x_{ij}=(-1)^jx_{ij}$ when $m$ is even.
+\end{proposition}
+\begin{proof}
+The preceding lemmas prove the rank formula for $n=3,4$ and every $m$.
+Replacing an edge of $C_n$ by a three-edge path produces $C_{n+2}$.
+Theorem~\ref{thm:subdivision} proves the asserted lower rank bound
+inductively in each parity class. The alternating row and column
+vectors are visibly in the kernel. When both exist they are independent,
+as comparison at two consecutive rows and two consecutive columns
+shows using $2\ne0$. They give the matching upper rank bound and
+therefore span the entire kernel. Finally \eqref{eq:spread} and
+\eqref{eq:upper} give the equality with analytic spread.
+\end{proof}
+
+In characteristic zero, Poindexter's preprint gives the result of
+Proposition~\ref{prop:cycles}
+\cite[Theorem~2.2 and Corollary~2.3]{Poindexter2026}. He determines
+the kernel of $M(C_n,C_m)$ through
+an exponential specialization of the variables and deduces the analytic
+spread from \cite[Proposition~1.4]{LN2026}. The proof above is
+independent of \cite{Poindexter2026}. It applies in every characteristic
+other than two because its rank computation needs only $2\ne0$, through
+Lemma~\ref{lem:triangle} and the independence of the two alternating
+vectors, together with Theorem~\ref{thm:subdivision}, which holds over
+every field; and because it uses the Jacobian only for the lower
+bound~\eqref{eq:spread} and obtains the upper bound from the
+scalings~\eqref{eq:upper}, instead of \cite[Proposition~1.4]{LN2026}.
+
+\section{Paths, gluing, and graphs without leaves}\label{sec:hamiltonian}
+
+For the remainder of the paper, $\operatorname{char}F\ne2$.
+
+An \emph{open ear} of a graph is a path with distinct endpoints in the
+graph and all its internal vertices new; its edges are also new.
+An edge between two old vertices is allowed as an ear with no internal
+vertices. The next observation turns the subdivision theorem into a
+method for adding arbitrary open ears.
+
+\begin{lemma}\label{lem:ear-rank}
+Let $H$ be connected, contain a cycle, and have $m$ vertices.
+If $G'$ is obtained from $G$ by adding an open ear with $s$ internal
+vertices, then $r(G',H)\geq r(G,H)+sm$.
+\end{lemma}
+\begin{proof}
+For $s=0$, this is inclusion of Jacobian rows. For $s=1$, denote
+the two old endpoint rows by $a,b$ and specialize the new row to zero.
+The old-variable coefficients of the added equations vanish. Their
+new-variable block consists, up to signs, of $L_a$ stacked above $L_b$.
+Its kernel is $Ka\cap Kb=0$, since the generic endpoint rows are
+not proportional. This specialization has rank $r(G,H)+m$.
+
+For $s=2$, first add the edge between the endpoints if it is absent,
+then apply Theorem~\ref{thm:subdivision} to that edge. If it was
+already present in $G$, restore it afterwards; adding its Jacobian
+rows cannot lower rank. In either case the result is the graph with
+the desired three-edge ear, and its rank is at least $r(G,H)+2m$.
+Any longer ear is obtained from one of the $s=1,2$ cases by repeated
+two-vertex subdivisions of its edges. Each adds at least $2m$ to rank.
+\end{proof}
+
+An exact kernel description also lets us join different pieces. The
+\emph{bipartition variations} of a pair $(Q,H)$ are its available
+row variations $\dot x_{ij}=s_i x_{ij}$ and column variations
+$\dot x_{ij}=t_j x_{ij}$, with signs on the two parts of the respective
+bipartite graph. For connected graphs of order at least three these
+variations are independent. Consequently they exhaust the kernel
+exactly when its dimension is $b(Q)+b(H)$.
+
+\begin{lemma}\label{lem:gluing}
+Fix a connected graph $H$ containing a cycle. Suppose that for each
+of two connected graphs $Q_1,Q_2$ of order at least three the kernel
+consists only of bipartition variations. The same holds after identifying
+one vertex of $Q_1$ with one of $Q_2$, or after joining disjoint
+$Q_1,Q_2$ by an edge or by a path whose internal vertices are new.
+\end{lemma}
+\begin{proof}
+If $H$ is bipartite, put $D=\operatorname{diag}(t_j)$; otherwise omit
+all terms involving $D$. At a selected vertex with generic row $a$
+in either piece, a kernel vector has the form
+\[
+\dot a=\lambda a+\mu Da.
+\]
+Here $\lambda$ is absent when that piece is nonbipartite, and $\mu$
+is absent when $H$ is nonbipartite. The sign of the row bipartition
+at the selected vertex has been absorbed into $\lambda$.
+
+For an identified vertex, equality of its two variations forces the
+two $\lambda$ coefficients to agree and the two $\mu$ coefficients
+to agree. Indeed $a,Da$ are independent when the second vector occurs.
+The row coefficient survives precisely when both pieces are bipartite;
+the column coefficient is shared. These are exactly the variations
+of the joined graph.
+
+For a joining edge with endpoint rows $a,b$, write the endpoint
+coefficients as $(\lambda,\mu)$ and $(\nu,\eta)$. Its equation is
+\begin{equation}\label{eq:join-edge}
+(\lambda+\nu)L_ab+(\eta-\mu)L_aDb=0,
+\end{equation}
+because $L_bDa=L_aDb$. When $D$ occurs, the two displayed vectors
+are generically independent. On a path $j,l,k$ of $H$, specialize
+$a=(1,1,1)$ and $b=(0,1,1)$ at these coordinates. The determinant
+of their two edge coordinates is $2t_j\ne0$. Thus
+$\lambda=-\nu$ and $\mu=\eta$. Without $D$, the first equality
+follows from $L_ab\ne0$. Again only the joined graph's variations remain.
+
+For a path of two edges, let $u$ be its new middle row. The equations
+at its two ends give
+\[
+\dot u=-\lambda u+\mu Du+\alpha a
+       =-\nu u+\eta Du+\beta b.
+\]
+Without $D$, the generic vectors $u,a,b$ are independent. With $D$,
+the vectors $u,Du,a,b$ are independent: a bipartite graph containing
+a cycle has at least two vertices in each part, so one can support
+$u$ on one coordinate from each part and take $a,b$ at two further
+coordinates. The resulting determinant is nonzero since $2\ne0$.
+Hence $\lambda=\nu$, $\mu=\eta$, and $\alpha=\beta=0$.
+This is precisely the sign rule along a two-edge path.
+
+Every longer joining path is obtained from an edge or a two-edge
+path by two-vertex subdivisions. Theorem~\ref{thm:subdivision} raises
+rank by at least the number of added variables. Such subdivisions of
+a joining path do not change bipartiteness. The upper bound supplied
+by the bipartition variations therefore proves equality and the same
+kernel description at each step.
+\end{proof}
+
+\begin{proposition}\label{prop:leafless}
+For connected $G,H$ of minimum degree at least two,
+\[
+r(G,H)=\ell(J_{G,H})=nm-b(G)-b(H).
+\]
+Their kernel consists only of bipartition variations.
+\end{proposition}
+\begin{proof}
+First fix any cycle $H$. Start $G$ at a cycle, choosing an odd one
+if $G$ is nonbipartite. Proposition~\ref{prop:cycles} supplies its
+kernel. We describe how to grow a connected subgraph $Q$ until it
+contains every vertex of $G$.
+
+If a vertex remains outside $Q$, start a path at an edge from $Q$
+to its complement. At each new vertex choose an edge other than the
+one just traversed, which is possible because the minimum degree
+is at least two. Stop at the first repeated vertex or first return
+to $Q$. A return to a different vertex of $Q$ gives an open ear.
+A return to the starting vertex gives a cycle attached at one vertex.
+A first repetition outside $Q$ gives a new cycle joined to $Q$ by
+a path. The walk must stop by finiteness, and every case adds vertices.
+
+For an open ear use Lemma~\ref{lem:ear-rank}; for the other cases
+use Proposition~\ref{prop:cycles} and Lemma~\ref{lem:gluing}.
+Throughout this process $b(Q)=b(G)$: either the initial odd cycle
+persists, or all subgraphs lie in the bipartite graph $G$. Thus
+the rank lower bound and the available variations give the asserted
+kernel at every stage. After all vertices have been included, add
+the remaining edges; rank cannot decrease, and the same variations
+remain. This proves the assertion for every such $G$ paired with a cycle.
+
+Now fix that $G$ and perform the same construction for $H$. Each
+cycle paired with $G$ has the required kernel by the preceding
+paragraph and transposition of the variable matrix. The two lemmas
+therefore apply again. This gives the rank and kernel for $(G,H)$;
+\eqref{eq:spread} and \eqref{eq:upper} give the analytic spread.
+\end{proof}
+
+\section{Attached trees and the full formula}\label{sec:trees}
+
+The \emph{two-core} of a graph is obtained by repeatedly deleting
+vertices of degree less than two. In a connected graph containing
+a cycle it is nonempty and connected, and has minimum degree at
+least two. The deleted vertices form trees, each attached to exactly
+one core vertex. Here is a direct justification of these assertions.
+No vertex of a cycle is ever deleted: when the first vertex of the cycle
+to be deleted is reached, both of its cycle neighbours are still
+present, so its degree is at least two. Likewise, let $P$ be a path
+whose two end vertices are never deleted. Then no internal vertex of $P$
+is deleted: the first internal vertex of $P$ to be deleted would, at
+that moment, still have both of its path neighbours. Hence the core is
+nonempty, and the deleted part contains no cycle. A deleted component
+with two edges to the core would yield either a cycle through a core
+vertex or a path between two core vertices whose internal vertices are
+all deleted; both are excluded. Connectedness therefore gives exactly
+one attachment per deleted component. A path in $G$ between two core
+vertices cannot leave the core, by the same argument applied to each of
+its excursions, so the core is connected. Deleting attached trees does
+not change bipartiteness.
+
+\begin{lemma}\label{lem:tree-propagation}
+Let $H$ be connected and contain a cycle. Attach rooted trees to a
+graph $Q$, with their roots in $Q$. A kernel vector that vanishes
+on every row of $Q$ also vanishes on every new nonleaf row. At each
+new leaf its row variation is an arbitrary scalar multiple of its
+parent row, independently for the different leaves.
+\end{lemma}
+\begin{proof}
+We first note that for three distinct generic rows $a,b,c$, a
+cycle stress $w_b$ as in the subdivision proof satisfies
+\begin{equation}\label{eq:triple-stress}
+w_bL_ca\ne0.
+\end{equation}
+Its expansion on a cyclically oriented simple cycle is
+$\sum_{jl}(c_ja_l-c_la_j)/(b_jb_l)$. For one fixed edge $jl$ the
+monomial $c_ja_l$ has nonzero coefficient and occurs nowhere else,
+so this rational function is not zero.
+
+Suppose a parent row $a$ has zero variation and $b$ is a child.
+The edge equation gives $\dot b=\alpha a$. If $b$ has a child $c$,
+its edge equation is
+$L_b\dot c=\alpha L_ca$. Multiplying by $w_b$ and using
+\eqref{eq:triple-stress} forces $\alpha=0$; hence $\dot b=0$.
+Starting at the roots, this proves by distance induction that every
+nonleaf variation vanishes. A leaf has only its parent edge, leaving
+the one scalar already described. These leaf variations satisfy
+all equations independently.
+\end{proof}
+
+For a leaf $i$ of $G$ with neighbor $p(i)$, the row shear
+\begin{equation}\label{eq:leaf-shear}
+x_{ij}\longmapsto x_{ij}+z_i x_{p(i),j}\quad(1\leq j\leq m)
+\end{equation}
+preserves every selected minor: the only row edge containing $i$
+is its edge to $p(i)$. There is an analogous column shear for each
+leaf of $H$. These transformations, together with the bipartition
+scalings, describe all generic infinitesimal freedom. For a cycle with
+an attached leaf, the shear differential is the kernel vector used in
+\cite[Lemma~10.1]{LN2026}; the propagation lemma determines the full
+remaining kernel for arbitrary attached trees.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $G_0,H_0$ be the two-cores. Their kernel was computed in
+Proposition~\ref{prop:leafless}. Restore the trees of $H$,
+keeping $G_0$ fixed. Each core bipartition variation extends over
+the trees, since their attachment does not create an odd cycle.
+Subtract these extended variations from any kernel vector and
+apply Lemma~\ref{lem:tree-propagation} after transposition. The
+remaining variations are precisely the $q(H)$ column leaf shears.
+
+Next restore the trees of $G$. All the variations just obtained,
+including the column shears, extend over every new row and still
+preserve the minors. Subtracting their extensions makes the
+variation vanish on $G_0\times V(H)$. Lemma~\ref{lem:tree-propagation},
+now with the connected cyclic graph $H$, leaves exactly the $q(G)$
+row leaf shears. The core scalings, column leaf shears and row leaf
+shears are independent: restrict successively to the core rectangle,
+core rows against leaf columns, and leaf rows against core columns.
+Consequently
+\begin{equation}\label{eq:full-rank}
+r(G,H)=nm-b(G)-b(H)-q(G)-q(H).
+\end{equation}
+
+For the matching analytic-spread upper bound, let $T$ be the torus of
+bipartition scalings from Section~\ref{sec:setup}, of dimension
+$b(G)+b(H)$, and let $U$ be the group generated by the row shears
+\eqref{eq:leaf-shear} at the leaves of $G$ and the analogous column
+shears at the leaves of $H$. In a connected graph containing a cycle no
+leaf is adjacent to another leaf. Thus no row shear changes a source
+row of another row shear, and the analogous statement holds for column
+shears. The row shears commute with one another, and so do the column
+shears. A row shear and a column shear commute because they act by
+multiplication on opposite sides of the matrix. Thus
+$U$ is a vector group of dimension $q(G)+q(H)$, each element of which is
+given by its shear parameters $(z_i)$ and $(w_j)$. Conjugating a shear
+by a diagonal scaling gives the same shear with a rescaled parameter, so
+$T$ normalizes $U$, and $T\ltimes U$ is an algebraic group of dimension
+$b(G)+b(H)+q(G)+q(H)$. Every element of it preserves all selected minors.
+
+We check that a matrix $X$ with no zero entry has finite stabilizer.
+Suppose that $\mu\tau X=X$ with $\tau\in T$ and $\mu\in U$, and put
+$Y=\tau X$; it also has no zero entry. Shears change only leaf rows and
+leaf columns, and no leaf lies in a two-core. On the core rectangle
+$V(G_0)\times V(H_0)$ we therefore have $Y=X$, so $\tau$ fixes the
+restriction of $X$ to this rectangle. The cores are connected and
+contain cycles, so each part of a bipartition of $G$ or $H$ meets the
+corresponding core, and as in Section~\ref{sec:setup} only finitely many
+$\tau$ fix this restriction. Now fix such a $\tau$. For a leaf $j$ of
+$H$ with neighbour $p(j)$, row $i$ in the core and column $p(j)$
+are fixed by their respective shears. The $(i,j)$ entry of $\mu Y=X$ gives
+$Y_{ij}+w_jY_{i,p(j)}=X_{ij}$. Since $Y_{i,p(j)}\ne0$, this determines
+$w_j$. In the same way the entries in leaf rows and a core column
+determine every row-shear parameter $z_i$. Hence each of the finitely
+many $\tau$ allows at most one $\mu$, and the stabilizer of $X$ is
+finite. The orbits of $T\ltimes U$ are contained in fibers of the minor
+map, so over an
+algebraic closure the generic fiber has dimension at least
+$b(G)+b(H)+q(G)+q(H)$. The dimension argument used for \eqref{eq:upper}
+therefore gives the upper bound matching \eqref{eq:full-rank}.
+Combining it with \eqref{eq:spread} proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{cor:independence}
+For connected graphs $G,H$ each containing a cycle, all the selected minors are algebraically
+independent if and only if both graphs are odd cycles.
+\end{corollary}
+\begin{proof}
+Since both graphs are connected and contain a cycle,
+\[
+|E(G)|\geq n,\qquad |E(H)|\geq m.
+\]
+Independence of all selected minors requires their number to be at most $nm$,
+so both inequalities are equalities. Theorem~\ref{thm:main} then
+forces both graphs to be nonbipartite and have no leaves. A connected
+graph with $n$ edges, $n$ vertices and no leaves is a cycle, so both
+are odd cycles.
+Conversely, two odd cycles have $nm$ minors and analytic spread $nm$.
+\end{proof}
+
+The formula also respects disconnected components. Let $c_G,c_H$ be
+the numbers of components; recall that $b(G),b(H)$ count the bipartite
+components and $q(G),q(H)$ count all leaves.
+
+\begin{corollary}\label{cor:components}
+Suppose every connected component of $G$ and $H$ contains a cycle.
+Writing $n=|V(G)|$ and $m=|V(H)|$, one has
+\begin{equation}\label{eq:components}
+\ell(J_{G,H})=nm-c_H\bigl(b(G)+q(G)\bigr)-c_G\bigl(b(H)+q(H)\bigr).
+\end{equation}
+\end{corollary}
+\begin{proof}
+For each pair of components the corresponding generators use a
+disjoint rectangular set of variables. The Jacobian is consequently
+block diagonal, and the algebra generated by the minors is the tensor
+product of the component-pair algebras. Thus analytic spreads add,
+as in \cite[Corollary~4.4]{LN2026}. Summing Theorem~\ref{thm:main}
+over the component pairs gives \eqref{eq:components}.
+\end{proof}
+
+\begin{corollary}\label{cor:maximal}
+Let $G,H$ have orders $n,m\geq3$. Then $\ell(J_{G,H})=nm$ if and only
+if both graphs have minimum degree at least two and every connected
+component of each graph is nonbipartite.
+\end{corollary}
+\begin{proof}
+An isolated vertex leaves an entire row or column of unused variables,
+so the spread is less than $nm$. A leaf supplies the nontrivial
+one-parameter shear \eqref{eq:leaf-shear}, giving the same strict
+inequality by fiber dimension. Thus maximal spread requires minimum
+degree at least two. Every component then contains a cycle, and
+Corollary~\ref{cor:components} gives exactly the stated criterion.
+\end{proof}
+
+\begin{corollary}\label{cor:basis}
+For graphs $G,H$ of orders $n,m\geq3$, the following are equivalent:
+\begin{enumerate}
+\item the rows of $M(G,H)$ form a basis of the row space of $M(K_n,K_m)$;
+\item $\ell(J_{G,H})=|E(G)||E(H)|=nm$;
+\item both $G$ and $H$ are disjoint unions of odd cycles.
+\end{enumerate}
+In particular, Conjecture~1.10 of \cite{LN2026}, which is stated over
+fields of characteristic zero or sufficiently large characteristic,
+holds in every characteristic other than two. In
+characteristic zero, the cycle-pair input used for (3)$\Rightarrow$(1)
+is also provided by \cite[Theorem~2.2]{Poindexter2026}.
+\end{corollary}
+\begin{proof}
+The full minor Jacobian has rank $nm$ by Proposition~\ref{prop:leafless}.
+Thus the first condition implies the second by \eqref{eq:spread}.
+Assume the second condition. The isolated-vertex and leaf obstructions
+in the proof of Corollary~\ref{cor:maximal} give minimum degree at least
+two in each graph. Hence $|E(G)|\geq n$ and
+$|E(H)|\geq m$, and equality of their product with $nm$ forces both
+equalities. Every vertex has degree two, so each component is a cycle.
+If some component were an even cycle, scaling its rows (or columns) by
+$t$ and $t^{-1}$ on its two parts would preserve every selected minor and
+give one-dimensional orbits on matrices with no zero entry; by fiber
+dimension the spread would be less than $nm$. So every cycle is odd.
+Conversely, Proposition~\ref{prop:cycles} applied blockwise to unions of
+odd cycles gives exactly $nm$ independent rows, proving the first
+condition.
+\end{proof}
+
+Apart from the rank of the full minor Jacobian, only the implication
+(3)$\Rightarrow$(1) uses a rank calculation, namely the cycle-pair case
+of Proposition~\ref{prop:cycles}; the implication
+(2)$\Rightarrow$(3) uses only the elementary obstructions above and a
+count of edges. In characteristic zero the same argument, with
+\cite[Theorem~2.2]{Poindexter2026} in place of
+Proposition~\ref{prop:cycles} and with \cite[Lemma~5.1 and
+Proposition~1.4]{LN2026} for the rank of the full minor Jacobian, also
+proves Conjecture~1.10 of \cite{LN2026}. This deduction is not stated in
+\cite{Poindexter2026}, and we have not found it written elsewhere. It
+does not need Conjecture~6.7 of \cite{LN2026} or the computation of
+\cite{ShenZhu2024}, on which the route suggested in \cite{LN2026} after
+their Conjecture~6.8 relies.
+
+Both cycle assumptions in Theorem~\ref{thm:main} matter. The pair $(P_3,C_5)$ has only ten
+selected minors, whereas the expression in \eqref{eq:main} would
+give twelve. More generally, $\ell(J_{P_n,H})=(n-1)m$ for every $n\geq3$
+and every unicyclic graph $H$ on $m$ vertices, over any field
+\cite[Theorem~1.6(2)]{LN2026}.
+For $H=C_m$ the expression in \eqref{eq:main} equals $nm-3-\e_m$, which
+is larger when $m\geq5$. The expression can also be correct for a tree
+factor: for $(P_n,K_m)$ with $n\geq2$ and $m\geq3$ it gives $nm-3$, the value computed
+by Shen and Zhu for the transposed pair
+\cite[Corollary~3.6(d)]{ShenZhu2024}. A tree factor can therefore
+introduce freedoms beyond the scalings and leaf shears determined here,
+but need not.
+
+The characteristic restriction also has a concrete role. In characteristic
+two, Euler's identity makes the vector $(x_{ij})$ a Jacobian kernel
+vector for every collection of homogeneous quadratic generators.
+In particular the full-rank triangle calculation is then impossible,
+even though a purely inseparable minor map can have zero-dimensional
+fibers. For example, $\ell(J_{C_3,C_3})=9$ in every characteristic, while
+$r(C_3,C_3)\le8$ in characteristic two. The characteristic-two
+analytic-spread question therefore
+requires information beyond the differential calculation used here.
+
+\section*{AI-use disclosure}
+I used OpenAI Codex to assist with the argument and drafting, following
+the Proof Engine approach \cite{LiProofEngineTwo2026,LiProofEngine2026}.
+I take responsibility for the mathematical claims, proofs, citations
+and exposition.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
